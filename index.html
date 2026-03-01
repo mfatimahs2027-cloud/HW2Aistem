@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animals by Mahnoor</title>
+
+<!-- FULL CSS INSIDE HTML -->
+<style>
+
+/* ------------------------------------------------ */
+/* IMPORT FONTS */
+/* ------------------------------------------------ */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+/* ------------------------------------------------ */
+/* GLOBAL RESET */
+/* ------------------------------------------------ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.7;
+    color: #eee;
+    background: #000;
+    transition: background 1s ease, color 1s ease;
+    cursor: url('https://cur.cursors-4u.net/cursors/cur-2/cur116.cur'), auto;
+}
+
+/* Light mode */
+.light-mode {
+    background: #ffffff;
+    color: #111;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.section {
+    padding: 60px 0;
+    animation: fadeIn 1s ease forwards;
+}
+
+/* Lavender glowing divider */
+.section::after {
+    content: "";
+    display: block;
+    width: 80%;
+    height: 2px;
+    margin: 40px auto 0;
+    background: #c7a0e8;
+    box-shadow: 0 0 12px #c7a0e8;
+}
+
+/* ------------------------------------------------ */
+/* HEADER */
+/* ------------------------------------------------ */
+.site-header {
+    background: #111;
+    padding: 15px 0;
+    border-bottom: 2px solid #c7a0e8;
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: #c7a0e8;
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.main-nav a {
+    color: #eee;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.main-nav a:hover {
+    color: #c7a0e8;
+    text-shadow: 0 0 8px #c7a0e8;
+}
+
+/* Toggle button */
+.mode-toggle {
+    background: #c7a0e8;
+    color: #000;
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.mode-toggle:hover {
+    background: #000;
+    color: #c7a0e8;
+    box-shadow: 0 0 12px #c7a0e8;
+}
+
+/* ------------------------------------------------ */
+/* HERO SLIDER */
+/* ------------------------------------------------ */
+.hero-slider {
+    display: flex;
+    overflow: hidden;
+    height: 300px;
+}
+
+.slide {
+    flex: 1;
+    min-width: 100%;
+    background: #333;
+    color: #c7a0e8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    text-decoration: none;
+}
+
+/* ------------------------------------------------ */
+/* ABOUT */
+/* ------------------------------------------------ */
+.about-inner {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+}
+
+.about-image img {
+    width: 100%;
+    max-width: 450px;
+    border-radius: 10px;
+    border: 2px solid #c7a0e8;
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0); }
+}
+
+/* ------------------------------------------------ */
+/* SERVICES */
+/* ------------------------------------------------ */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.service-card {
+    background: #111;
+    padding: 25px;
+    border-radius: 10px;
+    border: 2px solid #c7a0e8;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.service-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #c7a0e8;
+}
+
+/* ------------------------------------------------ */
+/* GALLERY */
+/* ------------------------------------------------ */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    border-radius: 10px;
+    border: 2px solid #c7a0e8;
+    transition: 0.3s ease;
+}
+
+.gallery-grid img:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 20px #c7a0e8;
+}
+
+/* ------------------------------------------------ */
+/* CONTACT */
+/* ------------------------------------------------ */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-form label {
+    color: #c7a0e8;
+    font-weight: bold;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 12px;
+    border: 2px solid #c7a0e8;
+    background: #111;
+    color: #eee;
+    border-radius: 6px;
+}
+
+.contact-form button {
+    background: #c7a0e8;
+    color: #000;
+    padding: 12px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+    <div class="header-inner">
+        <div class="logo">Animals by Mahnoor</div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <button id="modeToggle" class="mode-toggle">Toggle Mode</button>
+    </div>
+</header>
+
+<!-- HERO -->
+<section id="hero" class="section">
+    <div class="hero-slider">
+        <a href="#about" class="slide">Big Cats</a>
+        <a href="#gallery" class="slide">Goats</a>
+        <a href="#contact" class="slide">Sharks</a>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+    <div class="about-inner">
+        <div class="about-image">
+            <img src="https://i.pinimg.com/736x/c3/41/ce/c341ced9a5addccac252a59edf422ec5.jpg">
+        </div>
+        <div class="about-text">
+            <h2>About This Project</h2>
+            <p>This website was created by Mahnoor to explore animals in a fun and creative way.</p>
+        </div>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="section">
+    <h2>Gallery</h2>
+    <div class="gallery-grid">
+        <img src="https://i.pinimg.com/736x/e7/5d/c0/e75dc0e5ce848fc196a7b4d4a5200eda.jpg">
+        <img src="https://i.pinimg.com/736x/c2/75/db/c275dbe5457bb4accc75495a6a4e9c12.jpg">
+        <img src="https://i.pinimg.com/736x/87/48/6b/87486b9b8d2f10aa7499ecc27849251d.jpg">
+        <img src="https://i.pinimg.com/1200x/9d/ca/92/9dca923569c09e38afdc154cbb208159.jpg">
+        <img src="https://i.pinimg.com/736x/67/ab/9b/67ab9bb14f438dbd466ac197001ac3b7.jpg">
+        <img src="https://i.pinimg.com/736x/f1/d5/e0/f1d5e0bd71dcd19fee3ed60e4e2dafa2.jpg">
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+    <h2>Contact</h2>
+    <form class="contact-form">
+        <label>Your Name</label>
+        <input type="text" placeholder="Your name">
+
+        <label>Your Email</label>
+        <input type="email" placeholder="Your email">
+
+        <label>Subject</label>
+        <input type="text" placeholder="Subject">
+
+        <label>Message</label>
+        <textarea rows="5" placeholder="Message"></textarea>
+
+        <button type="submit">Submit</button>
+    </form>
+</section>
+
+<!-- DARK/LIGHT MODE SCRIPT -->
+<script>
+const toggleBtn = document.getElementById("modeToggle");
+toggleBtn.addEventListener("click", () => {
+    document.body.classList.toggle("light-mode");
+});
+</script>
+
+</body>
+</html>
